@@ -1,0 +1,8 @@
+# Obsidian vault metadata (never tracked in working repos)
+.obsidian/
+
+# Obsidian in-vault trash
+.trash/
+
+# Working notes: local only. Curated notes move to the main vault.
+Notes/
