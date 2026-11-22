@@ -20,6 +20,7 @@ RUN_DIRS: list[tuple[str, str]] = [
     ("dev", "agent/runs/dev"),
     ("dev", "agent/runs/dev-p1"),  # tuning pass 1, rejected
     ("held_out", "agent/runs/held_out"),
+    ("adversarial", "agent/runs/adversarial"),
 ]
 
 
