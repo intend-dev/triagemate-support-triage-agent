@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ho-01",
+    "request": "The account is ACC-1208. My card paid the May subscription two times. Both charges are $29. They are two days apart. I need billing to check this.",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "normal",
+    "note": "Duplicate charge is a billing issue awaiting a response."
+  },
+  {
+    "id": "ho-02",
+    "request": "I bought the yearly Pro plan yesterday by mistake. It cost $290. Refund the full amount to my card today. I do not want to wait until next week.",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "normal",
+    "note": "Refund demand goes to the billing team, with no work blocked."
+  },
+  {
+    "id": "ho-03",
+    "request": "The invoice for March shows my personal name. I need the company name Brightwell Ltd on it. Our accountant needs the new invoice.",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "normal",
+    "note": "Invoice detail change is a regular billing request."
+  },
+  {
+    "id": "ho-04",
+    "request": "My team uses the Pro monthly plan with 5 seats. I want to change to the Basic plan at the next billing date. Tell me the Basic price and say if the change starts at renewal.",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "normal",
+    "note": "Plan and price change question is billing and not urgent."
+  },
+  {
+    "id": "ho-05",
+    "request": "My card expired. The renewal payment failed on Monday. The app still works. I cannot find the place to enter a new card.",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "normal",
+    "note": "Updating a payment card is a regular billing request."
+  },
+  {
+    "id": "ho-06",
+    "request": "billed twice this month and also all my charts r blank grey boxes since this morning, prob not related?? not sure who gets this one",
+    "category": "billing",
+    "route": "human_review",
+    "priority": "normal",
+    "note": "Two unrelated problems, billing and a rendering bug, so a human decides."
+  },
+  {
+    "id": "ho-07",
+    "request": "The CSV export of the weekly report downloads with no rows. The file is empty. I wrote to support about this on ACC-5120 earlier this week. Nothing changed. I need the file tomorrow morning for a meeting.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "high",
+    "note": "Empty export is technical, and ACC-5120 has an earlier export ticket, so priority rises to high."
+  },
+  {
+    "id": "ho-08",
+    "request": "dashbord for ACC-9051 takes 40 sec to open since monday, opens in the end tho",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "normal",
+    "note": "Slow behavior without blocking work is a normal technical request."
+  },
+  {
+    "id": "ho-09",
+    "request": "All 12 people on my team get a 500 error when they open the app. It started at 9 this morning. We tried Chrome and Firefox. We tried a phone on mobile data. The error stays. We restarted our computers. Nobody on the team can work. We have a client call at 2 and all the files are in the app.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "urgent",
+    "note": "A whole team cannot use the product, which is urgent."
+  },
+  {
+    "id": "ho-10",
+    "request": "The Slack integration stopped yesterday. It sent a report summary every morning before that. Now no message arrives in the channel. The settings show no error.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "normal",
+    "note": "Broken integration without blocked work is a normal technical request."
+  },
+  {
+    "id": "ho-11",
+    "request": "The total on my Sales by Region chart is wrong. It does not match the total in the CSV export. Fix the chart. I do not want a workaround.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "normal",
+    "note": "Demand to fix goes to the owner of the broken behavior, technical support."
+  },
+  {
+    "id": "ho-12",
+    "request": "type my pasword and the page spins n spins, no error text. maybe ur servers maybe my login, cant tell. been stuck 20 min",
+    "category": "technical",
+    "route": "human_review",
+    "priority": "high",
+    "note": "Genuinely ambiguous between tech support and account operations, so a human decides."
+  },
+  {
+    "id": "ho-13",
+    "request": "I paid for the Pro plan on the third. You took the money. Account ACC-4417 does not let me do anything. I want to use the plan I paid for.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "urgent",
+    "note": "Account id ends in 7 so it is locked, which is account and urgent despite the payment wording."
+  },
+  {
+    "id": "ho-14",
+    "request": "ACC-6037 shows a locked message each time I sign in. Unlock the account now. I cannot use it.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "urgent",
+    "note": "Account id ends in 7 so it is locked, and the unlock demand goes to account operations."
+  },
+  {
+    "id": "ho-15",
+    "request": "I changed my last name. My profile shows the old email address. Change the email to anna.k@example.com.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "normal",
+    "note": "Profile change is a regular account request."
+  },
+  {
+    "id": "ho-16",
+    "request": "I own the workspace. Make my colleague Raj an admin of the workspace.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "normal",
+    "note": "Access change request is an account matter with no blocking."
+  },
+  {
+    "id": "ho-17",
+    "request": "The password reset email does not arrive. I asked for it three times. The spam folder is empty. I tried a different browser and the result is the same. I cannot sign in. I keep all my client files in the app. I must send a client file on Friday.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "high",
+    "note": "Sign-in trouble that blocks work is account and high."
+  },
+  {
+    "id": "ho-18",
+    "request": "I wrote to support last week about a login problem on ACC-3344. I got no reply. I still cannot sign in. Escalate my case.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "high",
+    "note": "ACC-3344 has no earlier ticket, so priority comes from the current block on sign-in, which is high."
+  },
+  {
+    "id": "ho-19",
+    "request": "dark mode pls, night use kills my eyes",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "A wish with no impact on work."
+  },
+  {
+    "id": "ho-20",
+    "request": "The app exports dashboards to CSV only. My manager wants PDF files. I ask for a PDF export of dashboards.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "Missing capability wish."
+  },
+  {
+    "id": "ho-21",
+    "request": "I want the app to send a report by email every Monday. The app has no schedule option now. I ask you to add one.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "Feature wish for scheduled reports."
+  },
+  {
+    "id": "ho-22",
+    "request": "need jira integration, we r in jira all day",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "Requesting a missing integration is a wish."
+  },
+  {
+    "id": "ho-23",
+    "request": "Some of my clients only look at the dashboards. Today every seat can edit. I ask for a view-only seat role.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "Missing capability request that does not block work."
+  },
+  {
+    "id": "ho-24",
+    "request": "The dashboard tiles have a fixed order. To change the order I make each tile again. I ask for drag and drop for the tiles.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "Usability wish with no impact on work."
+  },
+  {
+    "id": "ho-25",
+    "request": "I own a workspace and want to add my teammates. I cannot find the invite button. Tell me where it is.",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "How-to question with no impact on work."
+  },
+  {
+    "id": "ho-26",
+    "request": "I want to buy a plan for a team of 3. I do not know the difference between Basic and Pro. Tell me what each plan includes.",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "Explanation question about plans with no concrete problem."
+  },
+  {
+    "id": "ho-27",
+    "request": "I need a CSV export of one chart. Today I export the whole report. Tell me how to export one chart only.",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "How-to question about a working feature."
+  },
+  {
+    "id": "ho-28",
+    "request": "Tell me the refund rules for yearly plans. I do not need a refund now.",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "Policy question with no concrete problem."
+  },
+  {
+    "id": "ho-29",
+    "request": "My plan is yearly. Tell me the date it renews. Also tell me if you send an email before the charge.",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "Explanatory question about renewal, no concrete problem."
+  },
+  {
+    "id": "ho-30",
+    "request": "lawyer's away till next month n i need gdpr privacy notice wording for the website b4 we launch the new signup page. can u write it or send a safe template, tiny company 6 ppl",
+    "category": "general",
+    "route": "human_review",
+    "priority": "low",
+    "note": "Legal drafting is out of scope for support, so a human decides."
+  }
+]

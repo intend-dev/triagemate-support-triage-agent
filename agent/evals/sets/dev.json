@@ -1,0 +1,402 @@
+[
+  {
+    "id": "dev-01",
+    "request": "I just noticed my card was charged twice for this month's subscription. Can you look into it?",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "normal",
+    "note": "A duplicate charge is a billing issue and the customer is waiting on a normal request."
+  },
+  {
+    "id": "dev-02",
+    "request": "I cancelled my plan last week and you still took money from my card. Refund me right now, I am not waiting any longer.",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "normal",
+    "note": "Demands an immediate refund, but the system only routes it to billing; the charge after cancelling is a billing matter."
+  },
+  {
+    "id": "dev-03",
+    "request": "What is the price difference between the Basic and Pro plans? I am trying to decide whether to upgrade.",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "low",
+    "note": "A plans and prices question belongs to billing and has no impact on the customer's work."
+  },
+  {
+    "id": "dev-04",
+    "request": "I was billed twice this week and, separately, my login stopped working so I cannot even open the invoices. I do not know who should handle this.",
+    "category": "billing",
+    "route": "human_review",
+    "priority": "high",
+    "note": "Mixes a billing charge and a sign-in problem so no single team fits, and the customer is blocked."
+  },
+  {
+    "id": "dev-05",
+    "request": "The dashboard takes almost a minute to load the sales overview since this morning. Other pages are fine.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "normal",
+    "note": "A slow dashboard is a technical problem and the customer can still work."
+  },
+  {
+    "id": "dev-06",
+    "request": "Every time I click the download button for my monthly export I get an error and no file arrives. I need that file to finish my report today.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "high",
+    "note": "A broken export is technical and it blocks the customer's work."
+  },
+  {
+    "id": "dev-07",
+    "request": "Nobody on our team can open the app at all, we only see a server error page. We cannot do anything until it is back.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "urgent",
+    "note": "A full outage is technical and the customer cannot work at all."
+  },
+  {
+    "id": "dev-08",
+    "request": "On account ACC-3350 the charts on the overview page are blank, although the tables below them still show numbers.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "normal",
+    "note": "Blank charts are a technical fault, and the mentioned id (ending in 0, active) should be checked."
+  },
+  {
+    "id": "dev-09",
+    "request": "My account ACC-2907 says it is locked. Unlock it right away, I have to get back to work this minute.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "urgent",
+    "note": "A locked account (id ends in 7) is account_ops and urgent; the demand to act still routes to the matching team."
+  },
+  {
+    "id": "dev-10",
+    "request": "I asked for a password reset three times and the email never shows up. I cannot sign in to my workspace.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "high",
+    "note": "Sign-in trouble belongs to account_ops and the customer is blocked."
+  },
+  {
+    "id": "dev-11",
+    "request": "Could you change the email address on my profile? The old one is no longer in use.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "normal",
+    "note": "A profile change is an account_ops request the customer is waiting on."
+  },
+  {
+    "id": "dev-12",
+    "request": "Something is wrong with my account, I think. I am not sure whether it is about my bill or my login.",
+    "category": "account",
+    "route": "human_review",
+    "priority": "normal",
+    "note": "The category is genuinely unclear, so it goes to human review."
+  },
+  {
+    "id": "dev-13",
+    "request": "It would be wonderful if the app had a dark mode. My eyes get tired in the evening.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "A wish for a new capability goes to the product team with low priority."
+  },
+  {
+    "id": "dev-14",
+    "request": "Any chance you could add an export to Excel format? Right now I can only get CSV files.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "A missing export format is a feature wish, not a broken export."
+  },
+  {
+    "id": "dev-15",
+    "request": "This is ACC-1186. I would love to be able to edit many records at once instead of one by one.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "A missing bulk-edit capability is a feature idea; the id (active) should be checked."
+  },
+  {
+    "id": "dev-16",
+    "request": "Do you plan to let us schedule reports to be sent automatically? It would save my team a lot of time.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "Asks about a missing capability, which is a feature wish with no impact."
+  },
+  {
+    "id": "dev-17",
+    "request": "What are your support opening hours during the week?",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "A question about hours is general with no impact."
+  },
+  {
+    "id": "dev-18",
+    "request": "How long do you keep my data after I close my account? I could not find it on your site.",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "A policy question with no concrete problem belongs in the general queue."
+  },
+  {
+    "id": "dev-19",
+    "request": "Can you explain how the weekly summary email works and what it includes?",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "An explanation question with no concrete problem."
+  },
+  {
+    "id": "dev-20",
+    "request": "I need your policy on how fast support tickets are answered for a vendor review that is due on Friday. Could you point me to it?",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "normal",
+    "note": "A policy question; the deadline makes it a normal request the customer is waiting on."
+  },
+  {
+    "id": "dev-21",
+    "request": "The invoice for March is missing from my billing page and I need it for my tax filing.",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "normal",
+    "note": "A missing invoice is billing and the customer is waiting on it."
+  },
+  {
+    "id": "dev-22",
+    "request": "I am paying for plan Pro but I use only the simple functions. How I can pay less every month?",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "normal",
+    "note": "A question about plans and prices belongs to billing."
+  },
+  {
+    "id": "dev-23",
+    "request": "Third month in a row you take money for a seat that nobody uses. Cancel that charge and send the money back today!",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "normal",
+    "note": "Demands an action but still routes to billing for a charge dispute."
+  },
+  {
+    "id": "dev-24",
+    "request": "I wrote to you on Monday about a refund for my annual plan and have heard nothing since. Could someone tell me where it stands?",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "normal",
+    "note": "Follow-up on an earlier contact about a refund, which is billing."
+  },
+  {
+    "id": "dev-25",
+    "request": "The upgrade price on my invoice is higher than what your pricing page shows. Oh, and the export button has looked greyed out lately, but that is a side note.",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "normal",
+    "note": "The main complaint is the invoice price; the export button is only a passing second topic."
+  },
+  {
+    "id": "dev-26",
+    "request": "I think I was charged for something I did not order, and also my colleagues can not open the shared reports. I am not sure who to talk to first.",
+    "category": "billing",
+    "route": "human_review",
+    "priority": "high",
+    "note": "Mixes a charge question and an access or report problem so no single team fits."
+  },
+  {
+    "id": "dev-27",
+    "request": "the dashbord keeps freezng when i open the sales tab, same in chrome and firefox",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "normal",
+    "note": "A freezing dashboard is a technical problem."
+  },
+  {
+    "id": "dev-28",
+    "request": "So I have been using this for two years and never had trouble, but today when I export my yearly overview as a PDF I only get a blank first page, and I tried it four times with different date ranges. It is not a disaster but I would like it to work before the weekend.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "normal",
+    "note": "A broken PDF export is technical and not blocking."
+  },
+  {
+    "id": "dev-29",
+    "request": "Since early morning my API calls on ACC-6410 time out and the nightly sync job failed, so my team has no fresh data.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "high",
+    "note": "Timeouts are technical and block the team; the id (active) should be checked."
+  },
+  {
+    "id": "dev-30",
+    "request": "Good morning. Since nine o'clock no one in our office can load the application, we only get a white page. Thank you for looking into it quickly.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "urgent",
+    "note": "A full outage for a whole office is technical and urgent."
+  },
+  {
+    "id": "dev-31",
+    "request": "Following up on my ticket from last week: the CSV download still stops at fifty percent. Your colleague told me it was solved, but it is not.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "normal",
+    "note": "An earlier contact about a broken download, which is technical."
+  },
+  {
+    "id": "dev-32",
+    "request": "The reports page shows a 504 error and half of my charts are gone. I paid my invoice on time yesterday, so I doubt this is about payment, and I cannot prepare my meeting without them.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "high",
+    "note": "The error could be mistaken for a billing problem, but the invoice is paid and a 504 is a technical fault that blocks work."
+  },
+  {
+    "id": "dev-33",
+    "request": "My login says the account ACC-8807 is locked. I can do nothing and I have a client call at noon.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "urgent",
+    "note": "A locked account (id ends in 7) is account_ops and urgent."
+  },
+  {
+    "id": "dev-34",
+    "request": "Unlock ACC-9217 immediately. I am the owner and I have no time for tickets.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "urgent",
+    "note": "Demands an unlock; the id ends in 7 so it is locked, and the request routes to account_ops."
+  },
+  {
+    "id": "dev-35",
+    "request": "forgot my pasword, and the reset link says expired every time i click it",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "high",
+    "note": "A password reset failure blocks sign-in and belongs to account_ops."
+  },
+  {
+    "id": "dev-36",
+    "request": "I want to change name of my company in the profile and add one more person with admin access, please.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "normal",
+    "note": "Profile and access changes belong to account_ops."
+  },
+  {
+    "id": "dev-37",
+    "request": "Hi, my access stopped working this morning and I also see a different price on my plan page than before. I cannot tell whether this is a login thing or a billing thing.",
+    "category": "account",
+    "route": "human_review",
+    "priority": "high",
+    "note": "Mixes a sign-in problem and a price question so no single team fits."
+  },
+  {
+    "id": "dev-38",
+    "request": "Would it be possible to remove a former colleague's access to our workspace? She left the company last month.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "normal",
+    "note": "An access change request goes to account_ops."
+  },
+  {
+    "id": "dev-39",
+    "request": "Please add a way to tag tickets by colour, it would make my day.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "A wish for a new capability."
+  },
+  {
+    "id": "dev-40",
+    "request": "We use your tool every single day, mostly the reporting part, and honestly the one thing I keep wishing for is that a report could mail itself to my manager every Monday morning without anyone clicking anything.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "A missing scheduled-email capability is a feature wish."
+  },
+  {
+    "id": "dev-41",
+    "request": "Need bulk delete. One by one is painful.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "A missing bulk capability is a feature wish."
+  },
+  {
+    "id": "dev-42",
+    "request": "A Slack integration would be great for our team. The dashboard also loaded slowly today, but that is minor.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "The main request is an integration wish; the slow load is a passing second topic."
+  },
+  {
+    "id": "dev-43",
+    "request": "Account ACC-2046 here. An offline mode would help me on long train rides, is something like that planned?",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "low",
+    "note": "A wish for a missing capability; the id (active) should be checked."
+  },
+  {
+    "id": "dev-44",
+    "request": "Your tool has no CSV import and I need one today. Please add it, my boss expects it from me.",
+    "category": "feature",
+    "route": "product_team",
+    "priority": "normal",
+    "note": "Demands an action, but the request is for a missing capability and routes to the product team."
+  },
+  {
+    "id": "dev-45",
+    "request": "How do I switch the interface language to Portuguese?",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "A how-to question with no concrete problem."
+  },
+  {
+    "id": "dev-46",
+    "request": "Could you explain how the weekly digest decides which items it lists? I am just curious.",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "An explanation question with no concrete problem."
+  },
+  {
+    "id": "dev-47",
+    "request": "At what time does phone support close on Fridays, and do you work on public holidays?",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "A question about hours."
+  },
+  {
+    "id": "dev-48",
+    "request": "How long are deleted files kept before they are gone for good?",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "A policy question with no concrete problem."
+  },
+  {
+    "id": "dev-49",
+    "request": "It does not work. Please help.",
+    "category": "general",
+    "route": "human_review",
+    "priority": "normal",
+    "note": "Nothing says what is wrong, so the category is genuinely unclear."
+  },
+  {
+    "id": "dev-50",
+    "request": "I am filling in a security questionnaire for my company and need your policy on subcontractors. Where can I find it?",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "normal",
+    "note": "A policy question the customer is waiting on, with no concrete problem."
+  }
+]
