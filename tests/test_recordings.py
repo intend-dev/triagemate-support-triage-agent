@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 #: Every committed (set, recording directory) pair.
 RUN_DIRS: list[tuple[str, str]] = [
     ("dev", "agent/runs/dev"),
+    ("dev", "agent/runs/dev-p1"),  # tuning pass 1, rejected
 ]
 
 
