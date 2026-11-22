@@ -13,5 +13,9 @@
     "sha256": "99e62d396ad722f17125b8a1244338691b1644c347c1be00a34b3c936c81a5ad",
     "rows": 12,
     "date": "2026-11-22"
+  },
+  "instructions": {
+    "sha256": "f2b56fb10034e3aa26d89e4b0d2ab429a74984a0124b73e2f9a4d0b50b71cf5c",
+    "date": "2026-11-22"
   }
 }
