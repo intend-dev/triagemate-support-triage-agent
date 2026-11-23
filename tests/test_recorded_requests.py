@@ -35,6 +35,10 @@ def test_the_first_run_recordings_are_kept() -> None:
         assert (ROOT / "agent" / "runs" / name).is_dir(), name
 
 
+def test_the_held_out_recordings_exist() -> None:
+    assert ("held_out", "agent/runs/held_out") in PRESENT
+
+
 @pytest.mark.parametrize(("name", "runs"), PRESENT)
 def test_every_recorded_request_equals_the_request_the_code_builds(
         name: str, runs: str) -> None:
