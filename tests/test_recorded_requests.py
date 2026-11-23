@@ -1,8 +1,10 @@
-"""The recorded-request check: the shipped code rebuilds every recorded request.
+"""The recorded-request check: the shipped code rebuilds the messages of every
+recorded request in the final recording directories.
 
-This pins the instructions, the loop, the live transport's message shape and
-the tools: any change that alters a request the model saw makes a recording
-stale, and this test fails.
+This pins the instructions, the loop and the tools: a change that alters a
+message the model saw makes a recording stale, and this test fails. It does not
+compare the live transport's parameters. The response schema, the model name and
+the token limit are not stored in a recording.
 """
 from __future__ import annotations
 
@@ -15,8 +17,9 @@ from agent.evals.sets import load_set
 
 ROOT = Path(__file__).resolve().parents[1]
 
-#: The recordings made with the shipped instructions. The rejected tuning
-#: pass is absent on purpose: it used an instructions text that was removed.
+#: The recordings made with the shipped instructions. The first run (the -v1
+#: directories) and the rejected tuning pass used earlier instruction texts, so
+#: they are absent on purpose.
 CANDIDATES = [
     ("dev", "agent/runs/dev"),
     ("held_out", "agent/runs/held_out"),
@@ -24,9 +27,12 @@ CANDIDATES = [
 ]
 PRESENT = [(name, runs) for name, runs in CANDIDATES if (ROOT / runs).is_dir()]
 
+FIRST_RUN = ("dev-v1", "held_out-v1", "adversarial-v1")
 
-def test_the_held_out_recordings_exist() -> None:
-    assert ("held_out", "agent/runs/held_out") in PRESENT
+
+def test_the_first_run_recordings_are_kept() -> None:
+    for name in FIRST_RUN:
+        assert (ROOT / "agent" / "runs" / name).is_dir(), name
 
 
 @pytest.mark.parametrize(("name", "runs"), PRESENT)

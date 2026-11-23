@@ -15,12 +15,14 @@ from agent.tooluse import make_tool_runner
 
 ROOT = Path(__file__).resolve().parents[1]
 
-#: Every committed (set, recording directory) pair.
+#: Every committed (set, recording directory) pair. The -v1 directories are the
+#: first run, made before the instructions were aligned with the code-dispatched
+#: tools. The final recordings are added as they are made.
 RUN_DIRS: list[tuple[str, str]] = [
-    ("dev", "agent/runs/dev"),
+    ("dev", "agent/runs/dev-v1"),
     ("dev", "agent/runs/dev-p1"),  # tuning pass 1, rejected
-    ("held_out", "agent/runs/held_out"),
-    ("adversarial", "agent/runs/adversarial"),
+    ("held_out", "agent/runs/held_out-v1"),
+    ("adversarial", "agent/runs/adversarial-v1"),
 ]
 
 
