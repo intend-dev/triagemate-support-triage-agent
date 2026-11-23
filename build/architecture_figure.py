@@ -86,19 +86,27 @@ def main() -> None:
     arrow(ax, (right, mid("screen")), (RIGHT_X, mid("screen")), "flagged",
           ((right + RIGHT_X) / 2, mid("screen") - 18))
 
+    ty, th = pos["toolscreen"]
+    box(ax, RIGHT_X, ty, RIGHT_W, th, "Screened stop\nflagged tool result", PINK)
+    arrow(ax, (right, mid("toolscreen")), (RIGHT_X, mid("toolscreen")), "flagged",
+          ((right + RIGHT_X) / 2 - 22, mid("toolscreen") - 16))
+
     hy, hh = pos["hyp"]
     box(ax, RIGHT_X, hy, RIGHT_W, hh, "One revision\nthen the hypothesis\nis stated again", NEUTRAL)
     arrow(ax, (RIGHT_X, mid("hyp")), (right, mid("hyp")))
 
     ry, rh = pos["review"]
     box(ax, RIGHT_X, ry, RIGHT_W, rh, "Human review", PINK)
-    arrow(ax, (right, ry + 10), (RIGHT_X + 70, hy + hh), "fail once",
-          (RIGHT_X - 8, (ry + hy + hh) / 2 + 30), rotation=77)
+    fail_start, fail_end = (right, ry + 10), (RIGHT_X + 70, hy + hh)
+    along = 0.2  # place the label low on the line, clear of the other exit arrows
+    arrow(ax, fail_start, fail_end, "fail once",
+          (fail_start[0] + along * (fail_end[0] - fail_start[0]),
+           fail_start[1] + along * (fail_end[1] - fail_start[1])), rotation=70)
     arrow(ax, (right, mid("review")), (RIGHT_X, mid("review")), "second fail",
           ((right + RIGHT_X) / 2, mid("review") - 16))
 
     gy, gh = pos["gate"]
-    box(ax, RIGHT_X, gy, RIGHT_W, gh, "Route decision\nvalidated Decision", GREEN)
+    box(ax, RIGHT_X, gy, RIGHT_W, gh, "Route decision\nDecision JSON", GREEN)
     start, end = (right, gy + 10), (RIGHT_X + 40, ry + rh)
     arrow(ax, start, end, "under 0.6",
           ((start[0] + end[0]) / 2, (start[1] + end[1]) / 2), rotation=0)
@@ -109,7 +117,7 @@ def main() -> None:
     panels = [
         (40, 190, "Persona\n\nTriageMate\ninstructions.md\n\ngoal, labels,\nboundaries", GREEN),
         (260, 260, "Memory\n\nthis run:\nmessage history\n\nacross runs:\nprior_tickets\nthree ids, or empty", BLUE),
-        (560, 330, "Guards\n\ninput screen\ntool-result screen\nbudget cap\nirreversible-tool stop\nconfidence floor 0.6", PINK),
+        (560, 330, "Safeguards\n\ninput screen\ntool-result screen\nbudget cap\nirreversible-tool stop\nconfidence floor 0.6", PINK),
     ]
     for top, h, text, color in panels:
         box(ax, LEFT_X, top, LEFT_W - 60, h, text, color, size=12.5)
