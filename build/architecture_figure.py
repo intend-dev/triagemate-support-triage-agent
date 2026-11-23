@@ -103,6 +103,11 @@ def main() -> None:
         box(ax, RIGHT_X, mid(key) - limit_h / 2, RIGHT_W, limit_h, limit_text, PINK, size=12)
         arrow(ax, (right, mid(key)), (RIGHT_X, mid(key)))
 
+    # the stop before an irreversible tool; none of the four shipped tools is one
+    approval_text = "Approval stop\nirreversible tool\nnot used by the four\nshipped tools"
+    box(ax, RIGHT_X, mid("tools") - limit_h / 2, RIGHT_W, limit_h, approval_text, PINK, size=12)
+    arrow(ax, (right, mid("tools")), (RIGHT_X, mid("tools")))
+
     ry, rh = pos["review"]
     box(ax, RIGHT_X, ry, RIGHT_W, rh, "Human review", PINK)
     # one revision: Code review sends the hypothesis back through the left gutter
