@@ -44,6 +44,11 @@ def arrow(ax, start, end, label=None, label_at=None, rotation=0, rad=0.0):
                 bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
 
 
+def line(ax, *points):
+    xs, ys = zip(*points)
+    ax.plot(xs, ys, color=INK, linewidth=1.5, solid_capstyle="butt")
+
+
 def main() -> None:
     fig = plt.figure(figsize=(WIDTH / 100, HEIGHT / 100), dpi=100)
     ax = fig.add_axes([0, 0, 1, 1])
@@ -91,17 +96,16 @@ def main() -> None:
     arrow(ax, (right, mid("toolscreen")), (RIGHT_X, mid("toolscreen")), "flagged",
           ((right + RIGHT_X) / 2 - 22, mid("toolscreen") - 16))
 
-    hy, hh = pos["hyp"]
-    box(ax, RIGHT_X, hy, RIGHT_W, hh, "One revision\nthen the hypothesis\nis stated again", NEUTRAL)
-    arrow(ax, (RIGHT_X, mid("hyp")), (right, mid("hyp")))
-
     ry, rh = pos["review"]
     box(ax, RIGHT_X, ry, RIGHT_W, rh, "Human review", PINK)
-    fail_start, fail_end = (right, ry + 10), (RIGHT_X + 70, hy + hh)
-    along = 0.2  # place the label low on the line, clear of the other exit arrows
-    arrow(ax, fail_start, fail_end, "fail once",
-          (fail_start[0] + along * (fail_end[0] - fail_start[0]),
-           fail_start[1] + along * (fail_end[1] - fail_start[1])), rotation=70)
+    # one revision: Code review sends the hypothesis back through the left gutter
+    loop_x = (LEFT_X + LEFT_W - 60 + CENTER_X) / 2
+    line(ax, (CENTER_X, mid("review")), (loop_x, mid("review")), (loop_x, mid("hyp")))
+    arrow(ax, (loop_x, mid("hyp")), (CENTER_X, mid("hyp")))
+    ax.text(loop_x, (mid("hyp") + mid("review")) / 2,
+            "fail once: revise and state the hypothesis again", ha="center", va="center",
+            fontsize=11.5, color=INK, rotation=90,
+            bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
     arrow(ax, (right, mid("review")), (RIGHT_X, mid("review")), "second fail",
           ((right + RIGHT_X) / 2, mid("review") - 16))
 
