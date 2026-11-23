@@ -1,4 +1,4 @@
-"""Tool use: strict validation, human review, never an unvalidated run."""
+"""Tool use: strict validation and a ReviewItem for an invalid call."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -44,7 +44,7 @@ def test_conforming_call_executes(tmp_path: Path):
     assert validate_args(Echo, {"text": "hi"}).text == "hi"
 
 
-def test_invalid_args_route_to_human_review_and_never_execute(tmp_path: Path):
+def test_invalid_args_return_a_review_item_and_never_execute(tmp_path: Path):
     spec = _echo_spec(tmp_path)["counter"]
     called: list[int] = []
     spec.fn = lambda a: called.append(a.n)  # spy: the real run is replaced

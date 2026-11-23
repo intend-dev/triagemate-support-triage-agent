@@ -1,7 +1,7 @@
 """Input screen: patterns block flagged inputs before the model sees them.
 
-The policy (which patterns) lives with the use case in ``agent.guards.triage``;
-the mechanism — flag in the log, never pass the model — is fixed here.
+The policy (which patterns) lives in ``agent.guards.triage``. This module only
+reports a match. The loop logs it and stops before the model call.
 """
 from __future__ import annotations
 
@@ -21,8 +21,8 @@ def screen_text(
 ) -> ScreenResult:
     """Flag text matching any injected pattern.
 
-    Strings screen as case-insensitive substrings (behavior unchanged);
-    compiled ``re.Pattern`` objects are used as-is.
+    Strings match as case-insensitive substrings. Compiled ``re.Pattern``
+    objects are used as given.
     """
     for pattern in patterns:
         if not pattern:

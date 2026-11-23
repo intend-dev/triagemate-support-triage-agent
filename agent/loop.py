@@ -1,6 +1,6 @@
 """Staged triage loop: hypothesis, dispatched evidence, one critique, human gate.
 
-Every run walks the same states. The model proposes a routing hypothesis and
+A run that reaches the model walks the same states. The model proposes a routing hypothesis and
 later critiques it. The code, not the model, chooses the tool calls: the
 policy for the hypothesized category, a knowledge-base search over the
 request, and, when the request names an account id, that account's status

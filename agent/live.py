@@ -56,9 +56,8 @@ CRITIQUE_SCHEMA: dict[str, Any] = {
     },
 }
 
-# The response_format payload exactly as sent, one per stage. Its serialized
-# byte length is billed as input on every call, so the budget estimate counts
-# the larger of the two.
+# The response_format payload as I pass it to the SDK, one per stage. I count
+# its serialized length in the budget estimate and use the larger of the two.
 STAGE_FORMATS: dict[str, dict[str, Any]] = {
     "hypothesis": {
         "type": "json_schema",
@@ -71,7 +70,7 @@ STAGE_FORMATS: dict[str, dict[str, Any]] = {
 }
 
 # USD per 1M tokens (input, output), keyed by model; canonical values live in
-# agent.py. Re-check pricing before the live run.
+# agent.py.
 PRICES_PER_M = config.PRICES_PER_M
 
 
@@ -104,7 +103,7 @@ def make_live_transport(client: Any = None, model: str | None = None) -> Transpo
 
     ``client=None`` uses the lazy real client from ``agent.py``; tests inject a
     stub with the same ``chat.completions.create`` shape instead. A model with
-    no price entry is refused here — before any client is built or call made.
+    no price entry is refused here, before any client is built or call made.
     """
     model = model or config.MODEL
     try:

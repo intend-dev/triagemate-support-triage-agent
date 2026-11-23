@@ -1,7 +1,7 @@
 """Account status check: the status of an account id of the form ACC-<digits>.
 
-Synthetic rule (the mock data's contract, documented here and nowhere else):
-an account is **locked** when its id ends in the digit ``7`` and **active**
+Synthetic rule for the mock data: an account is **locked** when its id ends in
+the digit ``7`` and **active**
 otherwise; no real account system is consulted. The id form ``ACC-`` followed
 by one or more digits is enforced by the schema, so a malformed id never
 reaches ``run``.

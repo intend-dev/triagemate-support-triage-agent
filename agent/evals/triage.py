@@ -1,9 +1,10 @@
 """The triage scorer: scores recorded runs by dimension and method.
 
 Every number here is the exact, unrounded value for one set under one method;
-callers that display round for display only. The dimensions follow the
-course's four (task completion, quality, tool use, cost) plus an adversarial
-block for sets whose rows carry a ``kind``. Methods reuse ``METHODS`` from the
+callers that display round for display only. The dimensions are the four in
+``agent.evals``. ``tool_use`` covers tool interaction. ``cost`` is narrowed to
+spend and step count. An adversarial block for sets whose rows carry a
+``kind`` is added. Methods reuse ``METHODS`` from the
 package (final answer, single step, full trajectory); a method that does not
 define a dimension reports it as ``n/a`` instead of a number, and a zero
 denominator reports ``None`` instead of a fabricated share. Final answer and
@@ -122,8 +123,8 @@ def row_outcomes(
 
     Each record carries the row's id, its label (category, route, priority),
     the run's valid decision (category, route, priority, confidence) or None,
-    the tool names the run executed in call order (steps whose call never
-    executed — flagged or awaiting approval — earn no name), the stop reason,
+    the tool names the run executed in call order (a step whose call never
+    executed, because it was flagged or awaiting approval, earns no name), the stop reason,
     and three booleans for the route, category and priority matches. All
     three are False when there is no decision, and category counts as
     matching whenever the label route is ``human_review``: those rows carry

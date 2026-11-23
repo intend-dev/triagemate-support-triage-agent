@@ -2,8 +2,8 @@
 
 ``python -m agent.evals --set <name> --runs <directory> [--method <m>]
 [--out <file>]`` verifies the set against the freeze manifest, runs every row
-through the real loop with the row's own request text as the input — so the
-input screen sees the real text — replaying ``<directory>/<row id>.jsonl``
+through the real loop with the row's own request text as the input, so the
+input screen sees the real text, replaying ``<directory>/<row id>.jsonl``
 for the model calls, with the discovered tools and a fresh ``triage_guards()``
 per row. A row the screen stops makes no model call and needs no recording; a
 row whose run needs a model call without a recording fails, every row still

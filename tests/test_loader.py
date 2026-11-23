@@ -1,4 +1,4 @@
-"""Loader discovery: tool scanning and the add-a-file contract."""
+"""Loader discovery: tool scanning and strict-schema checks."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from agent import loader
 
 
-def test_added_tool_file_becomes_usable(tmp_path: Path):
+def test_added_tool_file_is_discovered(tmp_path: Path):
     tools_dir = tmp_path / "tools"
     tools_dir.mkdir()
     (tools_dir / "echo.py").write_text(

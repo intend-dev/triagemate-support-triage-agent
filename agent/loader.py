@@ -1,7 +1,8 @@
-"""Discovers the agent's tools by scanning ``agent/tools/``: a tool file pairs
-a strict Pydantic model named ``schema`` with a callable named ``run``, and
-dropping one into the folder makes it part of the agent on the next load.
-No registration list.
+"""Finds the agent's tools by scanning ``agent/tools/``. A tool file pairs a
+strict Pydantic model named ``schema`` with a callable named ``run``. The
+loader returns every such file. The loop runs a tool only if ``evidence_plan``
+in ``agent/loop.py`` lists it, and ``agent/guards/triage.py`` needs a risk
+entry for it to run without approval.
 """
 from __future__ import annotations
 

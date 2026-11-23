@@ -1,4 +1,4 @@
-"""Strict stub client: every chat history rule pinned."""
+"""The four history rules of the strict stub client."""
 from __future__ import annotations
 
 import pytest

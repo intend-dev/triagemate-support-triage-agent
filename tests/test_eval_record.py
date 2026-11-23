@@ -491,8 +491,8 @@ def test_recorded_row_passes_the_strict_chat_history_rules(tmp_path, capsys,
                                                            monkeypatch):
     # one row through the recorder and the full live transport (no injected
     # transport: the lazy live transport runs on the strict stub client),
-    # stating a hypothesis and then a critique: every request must be a history
-    # the chat API accepts
+    # stating a hypothesis and then a critique: every request must pass the
+    # four history rules in tests/strict_client.py
     sets_dir, manifest = _workspace(tmp_path, [_row(1)])
     runs_dir = tmp_path / "runs"
     client = strict_client([

@@ -1,7 +1,9 @@
-"""Every safeguard in one place: screen, risk, approval, budget.
+"""Safeguards for the loop: the input and tool-result screen, the tool risk
+table and the budget meter.
 
-The loop consults guards before each model call (budget) and each tool
-execution (risk/approval); flagged inputs never reach the model.
+The loop consults the budget before each model call and the risk table before
+each tool call. The confidence floor, the code review and the ``<untrusted>``
+wrapper live in ``agent/loop.py``.
 """
 from __future__ import annotations
 
@@ -36,7 +38,7 @@ class Guards:
         return entry if entry is not None else default_entry(tool)
 
     def tool_risks(self, tools: list[str]) -> list[tuple[str, str, bool]]:
-        """Name, level, irreversible for each discovered tool — shown with it."""
+        """Name, level and irreversible flag for each tool name."""
         return [(name, self.risk_for(name).level, self.risk_for(name).irreversible)
                 for name in tools]
 

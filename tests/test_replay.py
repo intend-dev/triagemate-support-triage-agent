@@ -77,8 +77,8 @@ def test_replay_serves_recorded_responses_in_order(tmp_path: Path, monkeypatch):
 
 
 def test_replayed_run_reproduces_the_recorded_run_offline(tmp_path: Path, monkeypatch):
-    # no key, no network: recording a scripted live run, then replaying it
-    # through the real loop reproduces trace, answer, and spend
+    # no key, no network: write a scripted recording, replay it through the
+    # real loop, and check the answer, the first thought and the spend
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     recorded = tmp_path / "demo_run.jsonl"
     live = iter([

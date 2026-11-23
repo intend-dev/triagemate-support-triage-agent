@@ -1,4 +1,4 @@
-"""replay_rows: the per-row loop — every row runs, failures are collected."""
+"""replay_rows: the per-row loop. Every row runs and failures are collected."""
 from __future__ import annotations
 
 import json

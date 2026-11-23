@@ -128,7 +128,7 @@ def require_frozen_instructions(
 
 
 def independent(sets_dir: Path, instructions_path: Path, tools_dir: Path) -> None:
-    """Fail when request texts repeat across sets or leak into the system text."""
+    """Fail when a request text repeats across sets or appears verbatim in the instructions or a tool file."""
     seen: dict[str, tuple[str, str]] = {}  # request -> (set name, row id)
     for name in SET_NAMES:
         path = sets_dir / f"{name}.json"

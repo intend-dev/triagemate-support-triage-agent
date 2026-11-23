@@ -5,29 +5,29 @@ import json
 
 from ..live import STAGE_FORMATS
 
-# Fixed per-message framing overhead (role/content markers). Real chat
-# messages add roughly four tokens each; eight errs high on purpose.
+# A flat allowance per message for role and content markers. 8 is a guess,
+# not a measured overhead.
 PER_MESSAGE_OVERHEAD_TOKENS = 8
 
-# The strict response schema is sent with every call (response_format) and is
-# billed as input; its serialized byte length joins the input bound, under
-# the same bytes-bound reasoning as the message text. The two stages send
-# different schemas, so the bound uses the larger one.
+# I send the strict response schema with every call (response_format). I add
+# its serialized byte length to the input bound so the estimate does not
+# understate. The two stages send different schemas, so I use the larger one.
 RESPONSE_FORMAT_BYTES = max(
     len(json.dumps(fmt).encode("utf-8")) for fmt in STAGE_FORMATS.values()
 )
 
 
 def worst_case_input_tokens(messages: list[dict[str, str]]) -> int:
-    """A provable upper bound on one call's billed input tokens.
+    """An upper bound on one call's input tokens, under three assumptions.
 
-    Covers the messages plus the strict response schema sent with every call
-    (``response_format``). Every tokenizer token covers at least one UTF-8
-    byte, so each text's byte length is an upper bound on its token count —
-    for any model, computed offline, with no tokenizer dependency (a
-    model-pinned tokenizer would go stale whenever the model changes).
-    Deliberately conservative: it may overestimate, never understate — an
-    under-estimate is the one failure the cap cannot afford.
+    The assumptions are unverified for this model. A token covers at least
+    one UTF-8 byte. The response schema (``response_format``) counts as input.
+    A flat per-message allowance covers the chat framing. The bound is the
+    byte length of each message text, plus the schema bytes, plus that
+    allowance. It needs no tokenizer, so it does not go stale when the model
+    changes. Across all 528 recorded calls (the first run, the final run and
+    the rejected pass) the estimated cost was between 4.15 and 5.86 times the
+    recorded cost, and never below it.
     """
     content_bytes = sum(
         len(str(m.get("content", "")).encode("utf-8")) for m in messages

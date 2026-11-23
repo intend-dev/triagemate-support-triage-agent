@@ -137,9 +137,9 @@ def test_single_call_that_would_cross_the_cap_is_refused_before_it_runs():
 
 
 def test_input_token_bound_cannot_understate_adversarial_text():
-    # CJK and emoji tokenize at roughly one token per UTF-8 byte under
-    # byte-level BPE; the chars/4 proxy would claim 112 tokens for this
-    # content. The bound is the full byte length plus per-message overhead.
+    # Under o200k_base (tiktoken 0.14.0), 400 CJK characters take 200 tokens
+    # and 50 emoji take 100 tokens. A chars/4 estimate gives 112, below that
+    # count of 300. The bound is the byte length plus the per-message overhead.
     cjk = "你好世界" * 100  # 400 chars = 1200 UTF-8 bytes
     emoji = "🚨" * 50  # 50 chars = 200 bytes (4 bytes each)
     content = cjk + emoji
@@ -173,7 +173,7 @@ def test_input_bound_includes_the_largest_stage_schema():
     )
     sizes = [len(json.dumps(fmt).encode("utf-8")) for fmt in STAGE_FORMATS.values()]
     assert len(set(sizes)) == 2  # the stages send different schemas
-    # the response_format wrapper is billed as input, exactly as sent
+    # the byte length of the larger stage payload joins the input bound
     assert RESPONSE_FORMAT_BYTES == max(sizes)
     assert worst_case_input_tokens(messages) - messages_only == max(sizes)
 
@@ -192,7 +192,7 @@ def test_default_cap_comes_from_agent_config():
     assert Guards().budget.cap == config.BUDGET_CAP_USD
 
 
-def test_worst_case_cost_is_pinned_to_an_exact_value():
+def test_worst_case_cost_matches_the_stated_formula():
     # stated quantities: one message holding "abc" (3 UTF-8 bytes), the
     # response format's byte length sent with every call, 8 overhead tokens
     # per message, 500 max output tokens, 0.10 USD/M input, 0.50 USD/M output

@@ -118,8 +118,8 @@ def _walk_objects(node):
 
 
 def test_stage_schemas_are_closed_objects_with_described_properties():
-    # the proxy's strict validator rejects open objects: every object must be
-    # closed (additionalProperties: false, all properties required)
+    # Structured Outputs needs every object closed (additionalProperties:
+    # false) with every property listed in required
     assert set(STAGE_FORMATS) == {"hypothesis", "critique"}
     for stage, fmt in STAGE_FORMATS.items():
         assert fmt["type"] == "json_schema"
@@ -226,7 +226,7 @@ def test_live_transport_drives_the_real_loop():
 
 def test_the_loops_requests_pass_the_strict_chat_history_rules():
     # a hypothesis and then a critique through the full live transport:
-    # every request must be a history the chat API accepts
+    # every request must pass the four history rules in tests/strict_client.py
     client = strict_client([_hypothesis_text(), _critique_text()])
     result = run_agent(
         "q",

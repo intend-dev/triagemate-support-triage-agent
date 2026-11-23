@@ -13,8 +13,8 @@ loop under the guards and the budget cap (``BUDGET_CAP_USD``), and records
 every call to ``agent/runs/<name>.jsonl``. An existing recording name is
 refused with a clear error before any call is made. If the run raises after
 a call has been written, the partial file is renamed to ``<name>.jsonl.failed``
-so the name can be used again. The key comes from the environment; this
-command never reads or prints it.
+so the name can be used again. The key comes from the environment. This
+command's code does not read or print it.
 """
 from __future__ import annotations
 

@@ -1,15 +1,18 @@
 """Model, client and limits: the agent's configuration in one place."""
 from __future__ import annotations
 
-# The live model every recording in agent/runs/ used.
+# The model make_live_transport sends by default.
+# I don't know about this specific example, but when I looked at the scores
+# luna performed really nice for its price.
 MODEL = "gpt-6-luna"
 
-# The loop enforces the step limit; the guards' budget meter enforces the cap.
+# STEP_LIMIT caps model calls, not trace steps. The staged loop makes at most
+# 4 model calls per run. The guards' budget meter enforces the cap.
 STEP_LIMIT = 8
 BUDGET_CAP_USD = 0.50
 
 # Per-token prices (USD per 1M tokens: input, output) keyed by model, and the
-# output-token ceiling per call — the inputs of the budget meter's worst-case
+# output-token ceiling per call, the inputs of the budget meter's worst-case
 # estimate.
 PRICES_PER_M: dict[str, tuple[float, float]] = {
     "gpt-6-luna": (0.10, 0.50),

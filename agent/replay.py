@@ -1,6 +1,6 @@
 """Record once, replay at $0.
 
-One recordings path: a recording is JSONL per run under ``agent/runs/`` — one
+One recordings path: a recording is JSONL per run under ``agent/runs/``, one
 record per model call with the request, the response, and its cost.
 ``--replay`` takes a recording name resolved under ``agent/runs/``.
 

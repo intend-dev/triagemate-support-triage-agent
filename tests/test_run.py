@@ -195,8 +195,8 @@ def test_replay_of_a_missing_recording_exits_2(tmp_path, monkeypatch, capsys):
 
 
 def test_live_critique_request_carries_the_dispatched_tool_results(offline_stub, monkeypatch, capsys):
-    # the strict stub client enforces the chat history rules the real API
-    # enforces, on every request the live transport sends
+    # the strict stub client checks the four history rules in
+    # tests/strict_client.py on every request the live transport sends
     client = strict_client([
         json.dumps({"thought": "t", "category": "billing", "priority": "normal",
                     "route": "billing_team", "confidence": 0.9}),

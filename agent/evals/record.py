@@ -7,18 +7,20 @@ row in file order with its own request text, the discovered tools and a fresh ``
 stopped batch resumes without overwriting. The cap is cumulative: the spend
 already in the ``--log`` file from earlier invocations counts against
 ``--cap``, a malformed log line is refused before any call, and a cap already
-reached by earlier runs stops the batch before any row. A run that fails —
-any exception
-or a ``budget_cap`` stop — has its partial recording renamed to
+reached by earlier runs stops the batch before any row. A run that fails,
+whether by any exception
+or a ``budget_cap`` stop, has its partial recording renamed to
 ``<row id>.jsonl.failed`` and ends the batch immediately with a nonzero exit
 and no retry; an interrupt is handled the same way, but the interrupt
 propagates after the cleanup, so a rerun never skips the row as recorded. An
 input screen makes no call, needs no recording and costs nothing. A
 tool-result screen happens after the hypothesis call has already been
 written; that recording stays, because replay serves it and the same tool
-result screens again before any further call. Every row that runs appends one flushed JSON line (row id, stop
-reason, steps, exact spend) to the log, and the printed total is the exact
-``math.fsum`` of those spends. The live transport is built on the first model
+result screens again before any further call. Every row that runs appends one
+flushed JSON line (row id, stop reason, steps, spend) to the log. The printed
+total is ``math.fsum`` of those spends. A call whose reply fails to parse is
+not charged, so a failed row can log less than the provider billed. The live
+transport is built on the first model
 call, so a batch that is fully skipped or fully screened builds no client;
 tests inject a stub transport instead. Recording ``held_out`` or
 ``adversarial`` additionally requires the manifest to carry an instructions
@@ -69,10 +71,10 @@ def _set_aside(runs_dir: Path, row_id: str) -> None:
 
 
 def _recorded_calls(runs_dir: Path, row_id: str) -> int:
-    """Calls a failed run completed: the lines its partial recording holds.
+    """Model calls a failed run completed: the lines its partial recording holds.
 
-    Every completed call is written and flushed synchronously, so the line
-    count is the run's step count even when no RunResult came back.
+    The log stores this count as ``steps`` for a failed row. A completed row
+    stores its trace step count, which also counts tool steps.
     """
     partial = runs_dir / f"{row_id}.jsonl"
     if not partial.exists():

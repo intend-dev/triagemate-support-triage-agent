@@ -1,10 +1,11 @@
-"""A stub client that enforces the chat history rules the real API enforces.
+"""A stub client that checks four chat history rules before it answers.
 
-The rules: the first message is ``system``; roles are ``system``, ``user``,
-``assistant`` or ``tool`` only; a ``tool`` message must follow an assistant
-message that carries ``tool_calls``; content is a string. A test that runs
-through this client proves the live transport's requests are histories the
-API accepts.
+The rules: the first message is ``system``; the roles are ``system``, ``user``,
+``assistant`` or ``tool``; a ``tool`` message follows an assistant message that
+carries ``tool_calls``; content is a string. These four rules are the project's
+own. The stub never contacts the API, so passing it does not show that the
+API accepts a request. The recorded live calls show that the endpoint
+accepted the requests.
 """
 from __future__ import annotations
 

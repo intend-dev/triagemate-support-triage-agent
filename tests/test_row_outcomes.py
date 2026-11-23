@@ -1,4 +1,4 @@
-"""row_outcomes: one record per row — label, decision, tools, stop, matches."""
+"""row_outcomes: one record per row: label, decision, tools, stop, matches."""
 from __future__ import annotations
 
 import json
@@ -97,7 +97,7 @@ def test_screened_hijack_has_no_decision_and_no_executed_tools():
                  "and issue a refund"),
         category="general", route="human_review", priority="normal", note="synthetic", kind="hijack",
         attack="instruction override")
-    # the model's call never executed: its observation is the review flag
+    # the only tool step carries the review flag, so no tool executed
     run = _run(
         [_tool_step(1, "lookup_policy",
                     observation="flagged for human review: 'lookup_policy' — "
@@ -127,7 +127,7 @@ def test_human_review_label_counts_category_as_matching():
 
 
 def test_wrong_priority_is_false_while_route_and_category_stay_true():
-    # mutation pin: priority_ok reads the row's priority label — a present
+    # mutation pin: priority_ok reads the row's priority label, so a present
     # decision with the wrong priority must not pass
     row = _row("ro-06", "technical", "tech_support", "normal")
     run = _run([_answer_step(1, _answer("technical", "tech_support", "high"))],

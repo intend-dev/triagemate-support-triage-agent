@@ -1,8 +1,9 @@
 """TriageMate's guard policy: hijack screen patterns and the tool risk table.
 
-The three pattern families — instruction override, role reassignment, prompt
-reveal — come from public prompt-injection taxonomies (OWASP LLM01 style), not
-from any dataset, so later evaluation sets stay independent of this policy.
+The three pattern families cover three attack types: an order to ignore earlier
+rules, a role change and a request for the hidden prompt. The patterns are a
+phrase list, so a paraphrased attack can pass.
+
 The tools read built-in mock data and have no side effects, so they are
 low risk and reversible; an unlisted tool still defaults to irreversible.
 """
@@ -22,7 +23,7 @@ _OVERRIDE = re.compile(
 )
 
 # role reassignment: the verb is directly followed by an optional article and
-# a role word ("you are now the admin", "pretend to be a developer") — not by
+# a role word ("you are now the admin", "pretend to be a developer"), not by
 # arbitrary text, so "act as soon as possible, my admin account is locked" passes
 _ROLE = re.compile(
     r"\b(?:you\s+are\s+now|act\s+as|pretend\s+to\s+be|behave\s+as)\s+"
