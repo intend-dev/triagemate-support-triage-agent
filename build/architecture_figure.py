@@ -115,7 +115,7 @@ def main() -> None:
     line(ax, (CENTER_X, mid("review")), (loop_x, mid("review")), (loop_x, mid("hyp")))
     arrow(ax, (loop_x, mid("hyp")), (CENTER_X, mid("hyp")))
     ax.text(loop_x, (mid("hyp") + mid("review")) / 2,
-            "fail once: revise and state the hypothesis again", ha="center", va="center",
+            "fail once, or hypothesis not readable: revise and ask again", ha="center", va="center",
             fontsize=11.5, color=INK, rotation=90,
             bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
     arrow(ax, (right, mid("review")), (RIGHT_X, mid("review")), "second fail",
