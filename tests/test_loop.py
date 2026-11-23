@@ -424,3 +424,47 @@ def test_two_unparsable_hypotheses_end_in_human_review_without_tools():
     assert "evaluator: human_review" in result.log
     assert "human_review" in result.final_answer
     assert not [step for step in result.steps if step.state == "tools"]
+
+
+def _repeat_runner(tickets):
+    def runner(name, args):
+        if name == "check_account_status":
+            return {"account_id": args["account_id"], "status": "active"}
+        if name == "prior_tickets":
+            return {"account_id": args["account_id"], "tickets": tickets}
+        return {"ok": True}
+
+    return runner
+
+
+REPEAT_REQUEST = "I wrote before about ACC-1234 and this is the second time, still no answer."
+
+
+def test_a_raised_priority_on_a_claimed_repeat_without_prior_tickets_is_revised():
+    transport, calls = scripted_transport([
+        _hypothesis(category="account", route="account_ops", priority="high"),
+        _critique(passed=True),
+        _hypothesis(category="account", route="account_ops", priority="normal"),
+        _critique(passed=True),
+    ])
+    result = run_agent(
+        REPEAT_REQUEST, transport=transport, tool_runner=_repeat_runner([]),
+        guards=FakeGuards(risks=_open_risks()),
+    )
+    assert result.revisions == 1
+    assert "prior tickets are empty" in calls[2][-1]["content"]
+    assert '"priority": "normal"' in result.final_answer
+
+
+def test_a_claimed_repeat_with_a_prior_ticket_keeps_the_raised_priority():
+    tickets = [{"ticket_id": "T-1", "topic": "account", "summary": "earlier contact"}]
+    transport, _ = scripted_transport([
+        _hypothesis(category="account", route="account_ops", priority="high"),
+        _critique(passed=True),
+    ])
+    result = run_agent(
+        REPEAT_REQUEST, transport=transport, tool_runner=_repeat_runner(tickets),
+        guards=FakeGuards(risks=_open_risks()),
+    )
+    assert result.revisions == 0
+    assert '"priority": "high"' in result.final_answer
