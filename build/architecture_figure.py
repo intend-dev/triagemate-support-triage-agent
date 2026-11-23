@@ -96,6 +96,13 @@ def main() -> None:
     arrow(ax, (right, mid("toolscreen")), (RIGHT_X, mid("toolscreen")), "flagged",
           ((right + RIGHT_X) / 2 - 22, mid("toolscreen") - 16))
 
+    # both model calls can hit these stops; the shipped settings never reach them
+    limit_text = "Limit stop\nstep limit or budget cap\nnot reached with the\nshipped settings"
+    limit_h = 104
+    for key in ("hyp", "crit"):
+        box(ax, RIGHT_X, mid(key) - limit_h / 2, RIGHT_W, limit_h, limit_text, PINK, size=12)
+        arrow(ax, (right, mid(key)), (RIGHT_X, mid(key)))
+
     ry, rh = pos["review"]
     box(ax, RIGHT_X, ry, RIGHT_W, rh, "Human review", PINK)
     # one revision: Code review sends the hypothesis back through the left gutter
