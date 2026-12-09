@@ -60,12 +60,12 @@ def main() -> None:
     flow = [
         ("request", "Request", 60, NEUTRAL),
         ("screen", "Input screen\n(code)", 80, PINK),
-        ("hyp", "Hypothesis (model)\ncategory, priority,\nroute, confidence", 95, NEUTRAL),
-        ("tools", "Dispatched tools (code)\nlookup_policy(category)\nsearch_knowledge_base\nstatus and prior tickets\nwhen an ACC- id is present", 150, BLUE),
+        ("hyp", "First labels (model)\ncategory, priority,\nroute, confidence", 95, NEUTRAL),
+        ("tools", "Tools (code)\nlookup_policy(category)\nsearch_knowledge_base\naccount status, prior tickets\nif the request names an account", 150, BLUE),
         ("toolscreen", "Tool-result screen\n(code)", 70, PINK),
-        ("crit", "Critique (model)\npasses or says what to change", 80, NEUTRAL),
+        ("crit", "Check (model)\npasses or says what to change", 80, NEUTRAL),
         ("review", "Code review\n(code)", 70, NEUTRAL),
-        ("gate", "Human gate\n(code)", 70, PINK),
+        ("gate", "Confidence test\n(code)", 70, PINK),
     ]
     gap = 38
     y = 30
@@ -97,14 +97,14 @@ def main() -> None:
           ((right + RIGHT_X) / 2 - 22, mid("toolscreen") - 16))
 
     # both model calls can hit these stops; the shipped settings never reach them
-    limit_text = "Limit stop\nstep limit or budget cap\nnot reached with the\nshipped settings"
+    limit_text = "Limit stop\nstep limit or budget cap\nnever reached in\nthe recordings"
     limit_h = 104
     for key in ("hyp", "crit"):
         box(ax, RIGHT_X, mid(key) - limit_h / 2, RIGHT_W, limit_h, limit_text, PINK, size=12)
         arrow(ax, (right, mid(key)), (RIGHT_X, mid(key)))
 
     # the stop before an irreversible tool; none of the four shipped tools is one
-    approval_text = "Approval stop\nirreversible tool\nnot used by the four\nshipped tools"
+    approval_text = "Approval stop\na tool that cannot\nbe undone (none of\nthe four is one)"
     box(ax, RIGHT_X, mid("tools") - limit_h / 2, RIGHT_W, limit_h, approval_text, PINK, size=12)
     arrow(ax, (right, mid("tools")), (RIGHT_X, mid("tools")))
 
@@ -115,14 +115,14 @@ def main() -> None:
     line(ax, (CENTER_X, mid("review")), (loop_x, mid("review")), (loop_x, mid("hyp")))
     arrow(ax, (loop_x, mid("hyp")), (CENTER_X, mid("hyp")))
     ax.text(loop_x, (mid("hyp") + mid("review")) / 2,
-            "fail once, or hypothesis not readable: revise and ask again", ha="center", va="center",
+            "fail once, or answer not readable as labels: revise and ask again", ha="center", va="center",
             fontsize=11.5, color=INK, rotation=90,
             bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
     arrow(ax, (right, mid("review")), (RIGHT_X, mid("review")), "second fail",
           ((right + RIGHT_X) / 2, mid("review") - 16))
 
     gy, gh = pos["gate"]
-    box(ax, RIGHT_X, gy, RIGHT_W, gh, "Route decision\nDecision JSON", GREEN)
+    box(ax, RIGHT_X, gy, RIGHT_W, gh, "Final decision\nroute, category, priority", GREEN)
     start, end = (right, gy + 10), (RIGHT_X + 40, ry + rh)
     arrow(ax, start, end, "under 0.6",
           ((start[0] + end[0]) / 2, (start[1] + end[1]) / 2), rotation=0)
@@ -132,8 +132,8 @@ def main() -> None:
     # left panels
     panels = [
         (40, 190, "Persona\n\nTriageMate\ninstructions.md\n\ngoal, labels,\nboundaries", GREEN),
-        (260, 260, "Memory\n\nthis run:\nmessage history\n\nacross runs:\nprior_tickets\nthree ids, or empty", BLUE),
-        (560, 330, "Safeguards\n\ninput screen\ntool-result screen\nbudget cap\nirreversible-tool stop\nconfidence floor 0.6", PINK),
+        (260, 260, "Memory\n\nthis run:\nmessage history\n\nacross runs:\nprior_tickets\n3 accounts", BLUE),
+        (560, 330, "Safeguards\n\ninput screen\ntool-result screen\nbudget cap\napproval stop\nconfidence floor 0.6", PINK),
     ]
     for top, h, text, color in panels:
         box(ax, LEFT_X, top, LEFT_W - 60, h, text, color, size=12.5)

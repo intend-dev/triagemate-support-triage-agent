@@ -166,6 +166,10 @@ h3 {
   page-break-after: avoid;
   break-after: avoid;
 }
+h4 {
+  page-break-after: avoid;
+  break-after: avoid;
+}
 p { margin: 0 0 0.75em; orphans: 3; widows: 3; }
 p:has(+ ul), p:has(+ ol), p:has(+ table) {
   page-break-after: avoid;
