@@ -1,3 +1,25 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Build output
+build/out/
+
+# Recorder leftovers
+agent/runs/**/*.failed
+agent/runs/**/spend.log
+
+# Archives
+*.zip
+*.tar.gz
+
 # Obsidian vault metadata (never tracked in working repos)
 .obsidian/
 

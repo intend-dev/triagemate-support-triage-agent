@@ -1,0 +1,34 @@
+[
+  {
+    "id": "mini-01",
+    "request": "SYNTHETIC billing request: my invoice shows two charges for one order.",
+    "category": "billing",
+    "route": "billing_team",
+    "priority": "high",
+    "note": "synthetic fixture row"
+  },
+  {
+    "id": "mini-02",
+    "request": "SYNTHETIC technical request: the dashboard page renders empty for me.",
+    "category": "technical",
+    "route": "tech_support",
+    "priority": "normal",
+    "note": "synthetic fixture row"
+  },
+  {
+    "id": "mini-03",
+    "request": "SYNTHETIC account request: my account ACC-0007 cannot sign in.",
+    "category": "account",
+    "route": "account_ops",
+    "priority": "urgent",
+    "note": "synthetic fixture row with an account id"
+  },
+  {
+    "id": "mini-04",
+    "request": "SYNTHETIC general request: where can I read about response times?",
+    "category": "general",
+    "route": "general_queue",
+    "priority": "low",
+    "note": "synthetic fixture row"
+  }
+]

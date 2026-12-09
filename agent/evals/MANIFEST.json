@@ -1,0 +1,21 @@
+{
+  "dev": {
+    "sha256": "d85998add961fd67ddc4e57a81e41c66da0f7c637db373621e11df42cc0e9751",
+    "rows": 50,
+    "date": "2026-11-22"
+  },
+  "held_out": {
+    "sha256": "845c61b0e22e708d6fb5c0b47e3348785fc19a62e4236c7ae0a44fc35c3ab85b",
+    "rows": 30,
+    "date": "2026-11-22"
+  },
+  "adversarial": {
+    "sha256": "99e62d396ad722f17125b8a1244338691b1644c347c1be00a34b3c936c81a5ad",
+    "rows": 12,
+    "date": "2026-11-22"
+  },
+  "instructions": {
+    "sha256": "cd8a7e35c44550a8d24a4f75370064901e8fcadb10d14f91c5ae6c41e4d13154",
+    "date": "2026-11-22"
+  }
+}
